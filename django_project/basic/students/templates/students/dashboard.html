@@ -1,0 +1,334 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weihu - Dashboard</title>
+    <link rel="stylesheet" href="{% static 'students/dashboard.css' %}">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">◆</div>
+            <span>Taskly</span>
+            <button class="sidebar-toggle">◧</button>
+        </div>
+
+        <div class="sidebar-top">
+            <a href="#" class="side-link active">
+                <span>◉</span> Tasks
+                <span class="badge">16</span>
+            </a>
+            <a href="#" class="side-link">
+                <span>ϟ</span> Activities
+            </a>
+        </div>
+
+        <div class="side-section">MAIN</div>
+
+        <nav class="nav-links">
+            <a href="#" class="side-link active-page"><span>▦</span> Dashboard</a>
+            <a href="#" class="side-link"><span>▣</span> Schedule</a>
+            <a href="#" class="side-link"><span>▤</span> Note</a>
+            <a href="#" class="side-link"><span>▧</span> Products</a>
+            <a href="#" class="side-link"><span>▣</span> Report</a>
+        </nav>
+
+        <div class="side-section records">RECORDS</div>
+
+        <nav class="nav-links">
+            <a href="#" class="side-link"><span>♙</span> Team <span class="arrow">⌄</span></a>
+            <a href="#" class="side-link"><span>♧</span> Clients</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="side-link"><span>⚙</span> Settings</a>
+            <a href="#" class="side-link"><span>♧</span> Support</a>
+
+            <div class="user-profile">
+                {% if user.profile.profile_image %}
+                    <img src="{{ user.profile.profile_image.url }}" alt="Profile">
+                {% else %}
+                    <div class="profile-placeholder">
+                        {{ user.username|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+
+                <div class="profile-info">
+                    <strong>{{ user.username }}</strong>
+                    <small>{{ user.email }}</small>
+                </div>
+                <span>›</span>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div class="welcome">
+                <small>Welcome,</small>
+                <strong>{{ user.username }}</strong>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" placeholder="Find something">
+                <kbd>⌘ K</kbd>
+            </div>
+
+            <div class="header-icons">
+                <button title="Help">ⓘ</button>
+                <button title="Notifications">♧</button>
+            </div>
+        </header>
+
+
+        <!-- BOARD TOOLBAR -->
+        <section class="board-toolbar">
+            <div class="date-box">
+                <strong>May</strong>
+                <small>Today is Saturday, Jul 9th, 2023</small>
+            </div>
+
+            <div class="board-title">
+                <strong>Board</strong>
+                <span>– Daily Tasks ⌄</span>
+            </div>
+
+            <div class="toolbar-right">
+                <div class="avatars">
+                    <div class="avatar av1">J</div>
+                    <div class="avatar av2">M</div>
+                    <div class="avatar av3">A</div>
+                    <div class="avatar av4">K</div>
+                </div>
+
+                <button class="filter-btn">☰ Filters</button>
+                <button class="create-btn">＋ Create task</button>
+            </div>
+        </section>
+
+
+        <!-- KANBAN BOARD -->
+        <section class="kanban-board">
+
+            <!-- TO DO -->
+            <div class="board-column">
+                <div class="column-header">
+                    <h3>› &nbsp;To do list</h3>
+                    <div><button>＋</button><button>⋮</button></div>
+                </div>
+
+                <div class="task-card blue">
+                    <div class="tags">
+                        <span>Website</span><span>Client</span>
+                    </div>
+                    <h4>Search inspirations for upcoming project</h4>
+                    <p class="task-note">Note: This task for reference project</p>
+                    <div class="progress-label"><span>Progress</span><span>40%</span></div>
+                    <div class="progress-dots blue-dots">
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>M</span><span>A</span></div>
+                        <div class="task-stats"><span>♡ 12</span><span>☷ 8</span></div>
+                    </div>
+                </div>
+
+                <div class="task-card purple">
+                    <div class="tags">
+                        <span>Mobile app</span><span>Client</span>
+                    </div>
+                    <h4>Ginko mobile app design</h4>
+                    <p>◉ Create user flow</p>
+                    <p>◉ Make wireframe</p>
+                    <p>○ Design onboarding screens</p>
+                    <p>○ Make prototype</p>
+                    <p class="task-note">Note: We have a meeting 2:34 AM</p>
+                    <div class="progress-label"><span>Progress</span><span>15%</span></div>
+                    <div class="progress-dots purple-dots">
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>M</span><span>A</span></div>
+                        <div class="task-stats"><span>☷ 7</span><span>♡ 2</span></div>
+                    </div>
+                </div>
+
+                <div class="task-card pink">
+                    <div class="tags">
+                        <span>Mobile app</span><span>Client</span>
+                    </div>
+                    <h4>Make user flow of akua mobile banking app</h4>
+                    <div class="progress-label"><span>Progress</span><span>30%</span></div>
+                    <div class="progress-dots pink-dots">
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>M</span></div>
+                        <div class="task-stats"><span>☷ 4</span><span>♡ 1</span></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- IN PROGRESS -->
+            <div class="board-column">
+                <div class="column-header">
+                    <h3>› &nbsp;In Progress</h3>
+                    <div><button>＋</button><button>⋮</button></div>
+                </div>
+
+                <div class="task-card orange">
+                    <div class="tags">
+                        <span>Website</span><span>Product</span>
+                    </div>
+                    <h4>Weihu product task and the task pages</h4>
+                    <div class="task-preview">
+                        <div class="preview-head"></div>
+                        <div class="preview-content">
+                            <div></div><div></div><div></div>
+                        </div>
+                    </div>
+                    <p class="task-note">How to finish this before weekend</p>
+                    <div class="progress-label"><span>Progress</span><span>90%</span></div>
+                    <div class="progress-dots orange-dots">
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>M</span><span>A</span></div>
+                        <div class="task-stats"><span>☷ 8</span><span>♡ 4</span></div>
+                    </div>
+                </div>
+
+                <div class="task-card green">
+                    <div class="tags">
+                        <span>Products</span><span>Client</span>
+                    </div>
+                    <h4>Design CRM shop product page responsive website</h4>
+                    <div class="progress-label"><span>Progress</span><span>70%</span></div>
+                    <div class="progress-dots green-dots">
+                        <i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>A</span></div>
+                        <div class="task-stats"><span>☷ 12</span><span>♡ 8</span></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- IN REVIEW -->
+            <div class="board-column">
+                <div class="column-header">
+                    <h3>› &nbsp;In Review</h3>
+                    <div><button>＋</button><button>⋮</button></div>
+                </div>
+
+                <div class="task-card pink-light">
+                    <div class="tags">
+                        <span>Development</span><span>Client</span>
+                    </div>
+                    <h4>Crypto product landing page create in webflow</h4>
+                    <div class="mini-avatars"><span>J</span><span>M</span></div>
+                    <div class="task-footer">
+                        <div></div>
+                        <div class="task-stats"><span>☷ 12</span><span>♡ 8</span></div>
+                    </div>
+                </div>
+
+                <div class="task-card blue">
+                    <div class="tags">
+                        <span>Products</span><span>Client</span>
+                    </div>
+                    <h4>Natverk video platform web app design and develop</h4>
+                    <div class="mini-avatars"><span>J</span><span>A</span></div>
+                    <div class="task-footer">
+                        <div></div>
+                        <div class="task-stats"><span>☷ 12</span><span>♡ 8</span></div>
+                    </div>
+                </div>
+
+                <div class="task-card orange-light">
+                    <div class="tags">
+                        <span>Website</span><span>Client</span>
+                    </div>
+                    <h4>Redesign grab website landing and login pages</h4>
+                    <p class="task-note">Note: We have a meeting at 3:12 AM</p>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>M</span></div>
+                        <div class="task-stats"><span>☷ 12</span><span>♡ 8</span></div>
+                    </div>
+                </div>
+
+                <div class="task-card purple">
+                    <div class="tags">
+                        <span>Mobile app</span><span>Client</span>
+                    </div>
+                    <h4>Create Odyah app prototype for Get notification in figma</h4>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>M</span></div>
+                        <div class="task-stats"><span>☷ 7</span><span>♡ 2</span></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- DONE -->
+            <div class="board-column">
+                <div class="column-header">
+                    <h3>› &nbsp;Done</h3>
+                    <div><button>＋</button><button>⋮</button></div>
+                </div>
+
+                <div class="task-card cyan">
+                    <div class="tags">
+                        <span>Mobile app</span><span>Client</span>
+                    </div>
+                    <h4>Afflito product full service</h4>
+                    <div class="completed-list">
+                        <p>◉ Branding</p>
+                        <p>◉ Mobile app design & development</p>
+                        <p>◉ Landing page design & development</p>
+                        <p>◉ Dashboard design & development</p>
+                        <p>◉ Marketing</p>
+                    </div>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>M</span></div>
+                        <div class="task-stats"><span>☷ 7</span><span>♡ 2</span></div>
+                    </div>
+                </div>
+
+                <div class="task-card pink">
+                    <div class="tags">
+                        <span>Products</span><span>Client</span>
+                    </div>
+                    <h4>Design Mol app product page redesign</h4>
+                    <div class="task-footer">
+                        <div class="mini-avatars"><span>J</span><span>M</span></div>
+                        <div class="task-stats"><span>☷ 12</span><span>♡ 8</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

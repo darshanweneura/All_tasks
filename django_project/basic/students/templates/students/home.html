@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Management</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+
+    <h1>User Management System</h1>
+
+    <a href="{% url 'add_user' %}">
+        <button>Add New User</button>
+    </a>
+
+    <h2>All Users</h2>
+
+    <table border="0" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Action</th>
+        </tr>
+
+        {% for user in users %}
+
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.age }}</td>
+
+            <td>
+                <form method="POST"
+                      action="{% url 'delete_user' user.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="5">No users found</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

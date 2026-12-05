@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome | Taskly</title>
+</head>
+
+<body>
+
+    <h1>Welcome to Taskly!</h1>
+
+    <h2>Hello, {{ user.username }}</h2>
+
+    <p>
+        Your login was successful.
+    </p>
+
+    {% if user.role == "ADMIN" %}
+
+        <h3>Admin Account</h3>
+
+        <p>You have logged in with Admin privileges.</p>
+
+    {% else %}
+
+        <h3>User Account</h3>
+
+        <p>You have logged in with User privileges.</p>
+
+    {% endif %}
+
+    <p>Your actual dashboard will be developed in the upcoming lessons.</p>
+
+    <form method="POST" action="{% url 'logout' %}">
+
+        {% csrf_token %}
+
+        <button type="submit">Logout</button>
+
+    </form>
+
+</body>
+</html>

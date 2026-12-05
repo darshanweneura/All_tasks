@@ -1,0 +1,166 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Taskly{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <a href="{% url 'task_list' %}" class="brand">
+            <span class="brand-icon">T</span>
+            <span>Taskly</span>
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        
+
+<nav class="sidebar-nav">
+
+    {% if request.user.role == "ADMIN" or request.user.is_superuser %}
+
+        <a href="{% url 'admin_dashboard' %}" class="nav-link">
+            <span>▦</span>
+            Admin Dashboard
+        </a>
+
+        <a href="{% url 'admin_user_list' %}" class="nav-link">
+            <span>♙</span>
+            Manage Users
+        </a>
+
+        <a href="{% url 'task_list' %}" class="nav-link">
+            <span>✓</span>
+            All Tasks
+        </a>
+
+        <a href="{% url 'task_create' %}" class="nav-link">
+            <span>＋</span>
+            Assign Task
+        </a>
+
+        <a href="{% url 'profile' %}" class="nav-link">
+            <span>♙</span>
+            My Profile
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'user_dashboard' %}" class="nav-link">
+            <span>▦</span>
+            Dashboard
+        </a>
+
+        <a href="{% url 'task_list' %}" class="nav-link">
+            <span>✓</span>
+            My Tasks
+        </a>
+
+        <a href="{% url 'task_create' %}" class="nav-link">
+            <span>＋</span>
+            Create Task
+        </a>
+        
+        <a href="{% url 'profile' %}" class="nav-link">
+            <span>♙</span>
+            My Profile
+        </a>
+
+    {% endif %}
+
+</nav>
+
+
+
+        <div class="sidebar-bottom">
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>{{ request.user.get_role_display }}</small>
+                </div>
+
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="logout-button">
+                    ↪ Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="topbar-subtitle">TASKLY WORKSPACE</span>
+                <p>Plan your day, finish what matters.</p>
+            </div>
+
+            <div class="topbar-user">
+                {{ request.user.username }}
+            </div>
+
+        </header>
+
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="alert {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <section class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+
+        <footer class="footer">
+            © 2026 Taskly. Plan your day, finish what matters.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

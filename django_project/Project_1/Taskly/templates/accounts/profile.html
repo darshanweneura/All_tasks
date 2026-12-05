@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Taskly{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>My Profile</h1>
+        <p>View your personal account information.</p>
+    </div>
+
+    <a href="{% url 'profile_edit' %}"
+       class="btn btn-primary">
+        Edit Profile
+    </a>
+
+</div>
+
+
+<div class="profile-card">
+
+    <div class="profile-header">
+
+        {% if profile_user.profile_photo %}
+
+            <img
+                src="{{ profile_user.profile_photo.url }}"
+                class="profile-photo"
+                alt="Profile photo">
+
+        {% else %}
+
+            <div class="profile-placeholder">
+                {{ profile_user.username|first|upper }}
+            </div>
+
+        {% endif %}
+
+        <div>
+
+            <h2>{{ profile_user.username }}</h2>
+
+            <p>{{ profile_user.email }}</p>
+
+            <span class="profile-role">
+                {{ profile_user.get_role_display }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="profile-information">
+
+        <div class="profile-field">
+            <span>Username</span>
+            <strong>{{ profile_user.username }}</strong>
+        </div>
+
+        <div class="profile-field">
+            <span>Email Address</span>
+            <strong>{{ profile_user.email }}</strong>
+        </div>
+
+        <div class="profile-field">
+            <span>Mobile Number</span>
+            <strong>{{ profile_user.mobile_number }}</strong>
+        </div>
+
+        <div class="profile-field">
+            <span>Age</span>
+            <strong>{{ profile_user.age }}</strong>
+        </div>
+
+        <div class="profile-field">
+            <span>Account Status</span>
+
+            {% if profile_user.is_active %}
+                <span class="user-active">Active</span>
+            {% else %}
+                <span class="user-inactive">Inactive</span>
+            {% endif %}
+
+        </div>
+
+        <div class="profile-field">
+            <span>Joined Date</span>
+            <strong>
+                {{ profile_user.date_joined|date:"d M Y" }}
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

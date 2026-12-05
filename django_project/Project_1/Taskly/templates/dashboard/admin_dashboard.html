@@ -1,0 +1,295 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Taskly{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<div class="dashboard-welcome">
+
+    <div>
+
+        <span class="dashboard-eyebrow">
+            ADMINISTRATION
+        </span>
+
+        <h1>Welcome, {{ request.user.username }}!</h1>
+
+        <p>Manage your users, tasks and workspace.</p>
+
+    </div>
+
+    <a href="{% url 'task_create' %}" class="btn btn-primary">
+        + Assign New Task
+    </a>
+
+</div>
+
+
+<!-- USER STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card total">
+        <span>Total Users</span>
+        <h2>{{ total_users }}</h2>
+        <small>Registered users</small>
+    </div>
+
+    <div class="stat-card completed">
+        <span>Active Users</span>
+        <h2>{{ active_users }}</h2>
+        <small>Currently active</small>
+    </div>
+
+    <div class="stat-card pending">
+        <span>Inactive Users</span>
+        <h2>{{ inactive_users }}</h2>
+        <small>Deactivated accounts</small>
+    </div>
+
+    <div class="stat-card process">
+        <span>Total Tasks</span>
+        <h2>{{ total_tasks }}</h2>
+        <small>Across all users</small>
+    </div>
+
+</div>
+
+
+<!-- TASK STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card pending">
+        <span>Pending Tasks</span>
+        <h2>{{ pending_count }}</h2>
+    </div>
+
+    <div class="stat-card process">
+        <span>In Process</span>
+        <h2>{{ process_count }}</h2>
+    </div>
+
+    <div class="stat-card completed">
+        <span>Completed Tasks</span>
+        <h2>{{ completed_count }}</h2>
+    </div>
+
+    <div class="stat-card total">
+        <span>Task Completion</span>
+
+        <h2>
+            {% if total_tasks %}
+                {% widthratio completed_count total_tasks 100 %}%
+            {% else %}
+                0%
+            {% endif %}
+        </h2>
+    </div>
+
+</div>
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="admin-actions">
+
+    <a href="{% url 'admin_user_list' %}" class="admin-action-card">
+
+        <span class="admin-action-icon">♙</span>
+
+        <div>
+            <h3>Manage Users</h3>
+            <p>View and manage registered accounts.</p>
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+
+    <a href="{% url 'task_list' %}" class="admin-action-card">
+
+        <span class="admin-action-icon">✓</span>
+
+        <div>
+            <h3>Manage All Tasks</h3>
+            <p>View, edit and delete all tasks.</p>
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+
+    <a href="{% url 'task_create' %}" class="admin-action-card">
+
+        <span class="admin-action-icon">＋</span>
+
+        <div>
+            <h3>Assign Task</h3>
+            <p>Create a task and assign it to a user.</p>
+        </div>
+
+        <span>→</span>
+
+    </a>
+
+</div>
+
+
+<!-- RECENT TASKS -->
+
+<section class="dashboard-panel admin-table-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h2>Recent Tasks</h2>
+            <p>Latest six tasks across all users.</p>
+        </div>
+
+        <a href="{% url 'task_list' %}">
+            View All →
+        </a>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Task Name</th>
+                    <th>Assigned To</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for task in recent_tasks %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ task.task_name }}</strong>
+                        </td>
+
+                        <td>{{ task.assigned_to.username }}</td>
+
+                        <td>
+                            <span class="status status-{{ task.status }}">
+                                {{ task.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ task.created_at|date:"d M Y" }}</td>
+
+                        <td>
+                            <a href="{% url 'task_detail' task.pk %}"
+                               class="table-link">
+                                View
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="5">No tasks found.</td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- RECENT USERS -->
+
+<section class="dashboard-panel admin-table-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h2>Recent Registered Users</h2>
+            <p>Latest five registered accounts.</p>
+        </div>
+
+        <a href="{% url 'admin_user_list' %}">
+            View All →
+        </a>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Account Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in recent_users %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ user.username }}</strong>
+                        </td>
+
+                        <td>{{ user.email }}</td>
+
+                        <td>{{ user.mobile_number }}</td>
+
+                        <td>
+
+                            {% if user.is_active %}
+                                <span class="user-active">Active</span>
+                            {% else %}
+                                <span class="user-inactive">Inactive</span>
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="4">No users registered yet.</td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Task | Taskly{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Delete Task</h1>
+        <p>Confirm your task deletion.</p>
+    </div>
+
+</div>
+
+
+<div class="delete-card">
+
+    <h2>Are you sure?</h2>
+
+    <p>
+        You are about to delete
+        <strong>{{ task.task_name }}</strong>.
+        This action cannot be undone.
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="task-actions">
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete Task
+            </button>
+
+            <a href="{% url 'task_detail' task.pk %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

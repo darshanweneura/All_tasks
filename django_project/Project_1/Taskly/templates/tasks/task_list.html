@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Tasks | Taskly{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>
+            {% if request.user.role == "ADMIN" %}
+                All Tasks
+            {% else %}
+                My Tasks
+            {% endif %}
+        </h1>
+
+        <p>Manage your tasks and stay productive.</p>
+    </div>
+
+    <a href="{% url 'task_create' %}" class="btn btn-primary">
+        + Create New Task
+    </a>
+
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card total">
+        <span>Total Tasks</span>
+        <h2>{{ total_count }}</h2>
+    </div>
+
+    <div class="stat-card pending">
+        <span>Pending</span>
+        <h2>{{ pending_count }}</h2>
+    </div>
+
+    <div class="stat-card process">
+        <span>In Process</span>
+        <h2>{{ process_count }}</h2>
+    </div>
+
+    <div class="stat-card completed">
+        <span>Completed</span>
+        <h2>{{ completed_count }}</h2>
+    </div>
+
+</div>
+
+
+{% if tasks %}
+
+<div class="task-list">
+
+    {% for task in tasks %}
+
+        <div class="task-card">
+
+            <h3>{{ task.task_name }}</h3>
+
+            <p>
+                {{ task.description|truncatewords:20 }}
+            </p>
+
+            <div class="task-card-footer">
+
+                <span class="status status-{{ task.status }}">
+                    {{ task.get_status_display }}
+                </span>
+
+                <small>
+                    {{ task.created_at|date:"d M Y" }}
+                </small>
+
+            </div>
+
+            {% if request.user.role == "ADMIN" %}
+                <p style="margin-top: 12px;">
+                    Assigned to: <strong>{{ task.assigned_to.username }}</strong>
+                </p>
+            {% endif %}
+
+            <div class="task-actions">
+
+                <a href="{% url 'task_detail' task.pk %}"
+                   class="btn btn-secondary">
+                    View
+                </a>
+
+                <a href="{% url 'task_update' task.pk %}"
+                   class="btn btn-secondary">
+                    Edit
+                </a>
+
+                <a href="{% url 'task_delete' task.pk %}"
+                   class="btn btn-danger">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+    <div class="empty-state">
+
+        <h3>No tasks yet!</h3>
+
+        <p>Start organizing your day by creating your first task.</p>
+
+        <a href="{% url 'task_create' %}" class="btn btn-primary">
+            Create Your First Task
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

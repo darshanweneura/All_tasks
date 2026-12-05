@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:8000/
+description: ""
+url: http://localhost:8000/
+method: GET
+body:
+  type: formdata
+  content: []
+order: 2000

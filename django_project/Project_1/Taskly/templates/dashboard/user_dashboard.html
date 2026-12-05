@@ -1,0 +1,260 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard | Taskly{% endblock %}
+
+{% block content %}
+
+
+<!-- WELCOME SECTION -->
+
+<div class="dashboard-welcome">
+
+    <div>
+
+        <span class="dashboard-eyebrow">
+            PERSONAL DASHBOARD
+        </span>
+
+        <h1>
+            Welcome back, {{ request.user.username }}!
+        </h1>
+
+        <p>
+            Here's an overview of your tasks. Let's make today productive.
+        </p>
+
+    </div>
+
+    <a href="{% url 'task_create' %}"
+       class="btn btn-primary">
+
+        + Add New Task
+
+    </a>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card total">
+
+        <span>Total Tasks</span>
+
+        <h2>{{ total_count }}</h2>
+
+        <small>All your tasks</small>
+
+    </div>
+
+
+    <div class="stat-card pending">
+
+        <span>Pending Tasks</span>
+
+        <h2>{{ pending_count }}</h2>
+
+        <small>Waiting to start</small>
+
+    </div>
+
+
+    <div class="stat-card process">
+
+        <span>In Process</span>
+
+        <h2>{{ process_count }}</h2>
+
+        <small>Currently working</small>
+
+    </div>
+
+
+    <div class="stat-card completed">
+
+        <span>Completed Tasks</span>
+
+        <h2>{{ completed_count }}</h2>
+
+        <small>Successfully finished</small>
+
+    </div>
+
+</div>
+
+
+<!-- DASHBOARD CONTENT -->
+
+<div class="dashboard-grid">
+
+
+    <!-- RECENT TASKS -->
+
+    <section class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h2>Recent Tasks</h2>
+
+                <p>Your latest five tasks</p>
+            </div>
+
+            <a href="{% url 'task_list' %}">
+                View All →
+            </a>
+
+        </div>
+
+
+        {% for task in recent_tasks %}
+
+            <div class="recent-task">
+
+                <div class="recent-task-info">
+
+                    <a href="{% url 'task_detail' task.pk %}"
+                       class="recent-task-title">
+
+                        {{ task.task_name }}
+
+                    </a>
+
+                    <p>
+                        {{ task.description|truncatewords:10 }}
+                    </p>
+
+                    <small>
+                        {{ task.created_at|date:"d M Y" }}
+                    </small>
+
+                </div>
+
+
+                <span class="status status-{{ task.status }}">
+
+                    {{ task.get_status_display }}
+
+                </span>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state dashboard-empty">
+
+                <h3>No tasks yet!</h3>
+
+                <p>Create your first task to get started.</p>
+
+                <a href="{% url 'task_create' %}"
+                   class="btn btn-primary">
+
+                    Create Task
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <!-- TASK OVERVIEW -->
+
+    <section class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h2>Task Overview</h2>
+
+                <p>Progress of your tasks</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-item">
+
+            <div class="progress-heading">
+
+                <span>Completed</span>
+
+                <strong>{{ completed_count }} ({{ completed_percent }}%)</strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div class="progress-fill completed-fill"
+                     style="width: {{ completed_percent }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-item">
+
+            <div class="progress-heading">
+
+                <span>In Process</span>
+
+                <strong>{{ process_count }} ({{ process_percent }}%)</strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div class="progress-fill process-fill"
+                     style="width: {{ process_percent }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-item">
+
+            <div class="progress-heading">
+
+                <span>Pending</span>
+
+                <strong>{{ pending_count }} ({{ pending_percent }}%)</strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div class="progress-fill pending-fill"
+                     style="width: {{ pending_percent }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="overview-footer">
+
+            <span>Total Tasks</span>
+
+            <strong>{{ total_count }}</strong>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+{% endblock %}

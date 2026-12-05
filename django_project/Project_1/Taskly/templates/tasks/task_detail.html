@@ -1,0 +1,119 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ task.task_name }} | Taskly{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Task Details</h1>
+        <p>View your task information.</p>
+    </div>
+
+    <a href="{% url 'task_list' %}" class="btn btn-secondary">
+        ← Back to Tasks
+    </a>
+
+</div>
+
+
+<div class="detail-card">
+
+    <div class="detail-row">
+
+        <span class="detail-label">TASK NAME</span>
+
+        <h2>{{ task.task_name }}</h2>
+
+    </div>
+
+
+    <div class="detail-row">
+
+        <span class="detail-label">DESCRIPTION</span>
+
+        <p class="detail-value">
+            {{ task.description|linebreaksbr }}
+        </p>
+
+    </div>
+
+
+    <div class="detail-row">
+
+        <span class="detail-label">TASK STATUS</span>
+
+        <span class="status status-{{ task.status }}">
+            {{ task.get_status_display }}
+        </span>
+
+    </div>
+
+
+    <div class="detail-row">
+
+        <span class="detail-label">ASSIGNED TO</span>
+
+        <p class="detail-value">
+            {{ task.assigned_to.username }}
+        </p>
+
+    </div>
+
+
+    <div class="detail-row">
+
+        <span class="detail-label">CREATED BY</span>
+
+        <p class="detail-value">
+            {% if task.created_by %}
+                {{ task.created_by.username }}
+            {% else %}
+                Deleted user
+            {% endif %}
+        </p>
+
+    </div>
+
+
+    <div class="detail-row">
+
+        <span class="detail-label">CREATED DATE</span>
+
+        <p class="detail-value">
+            {{ task.created_at|date:"d M Y, h:i A" }}
+        </p>
+
+    </div>
+
+
+    <div class="detail-row">
+
+        <span class="detail-label">LAST UPDATED</span>
+
+        <p class="detail-value">
+            {{ task.updated_at|date:"d M Y, h:i A" }}
+        </p>
+
+    </div>
+
+
+    <div class="task-actions">
+
+        <a href="{% url 'task_update' task.pk %}"
+           class="btn btn-primary">
+            Edit Task
+        </a>
+
+        <a href="{% url 'task_delete' task.pk %}"
+           class="btn btn-danger">
+            Delete Task
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+# Environment secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local databases
+db.sqlite3
+
+# Uploaded media files
+media/
+
+# Collected static files
+staticfiles/
+
+# Log files
+*.log
+
+# Virtual environments (not used in our current setup)
+.venv/
+venv/
