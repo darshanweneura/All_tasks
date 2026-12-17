@@ -70,6 +70,7 @@ INSTALLED_APPS = [
     'tasks.apps.TasksConfig',
     'dashboard.apps.DashboardConfig',
     'rest_framework',
+    'webhooks.apps.WebhooksConfig',
 ]
 
 
